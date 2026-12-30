@@ -40,8 +40,16 @@ app_license = "mit"
 # include js, css files in header of web template
 # web_include_css = "/assets/myl_blood_connect/css/myl_blood_connect.css"
 # web_include_js = "/assets/myl_blood_connect/js/myl_blood_connect.js"
-web_include_js = [
-    "/assets/myl_blood_connect/js/blood-donor-search.js"
+
+# The Vue app (see /frontend) handles every path under /blood-connect
+website_route_rules = [
+	{"from_route": "/blood-connect/<path:app_path>", "to_route": "blood-connect"},
+]
+
+# Keep links to the old search page and web form working
+website_redirects = [
+	{"source": "/blood-donor-search", "target": "/blood-connect", "redirect_http_status": 302},
+	{"source": "/blood-donor(/new)?", "target": "/blood-connect/register", "redirect_http_status": 302},
 ]
 
 # include custom scss in every website theme (without file extension ".scss")
