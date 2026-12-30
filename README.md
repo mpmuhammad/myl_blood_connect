@@ -12,6 +12,34 @@ bench get-app $URL_OF_THIS_REPO --branch version-16
 bench install-app myl_blood_connect
 ```
 
+### Pages
+
+| URL | What it does |
+| --- | --- |
+| `/blood-connect` | Find donors by blood group and unit |
+| `/blood-connect/register` | Register as a donor |
+
+The old addresses, `/blood-donor-search` and `/blood-donor`, redirect to these pages.
+
+### Frontend
+
+The pages are a Vue 3 app built with [Frappe UI](https://ui.frappe.io), in `frontend/`. They need Node 20.19 or later.
+
+After you pull changes, install the packages, build the app and clear the cache:
+
+```bash
+bench setup requirements --node myl_blood_connect
+bench build --app myl_blood_connect
+bench --site $SITE clear-cache
+```
+
+To work on the pages with live reload, set `"ignore_csrf": 1` in your development site's `site_config.json`, start `bench start`, then run the command below and open `http://$SITE:8080/blood-connect`:
+
+```bash
+cd apps/myl_blood_connect
+yarn dev
+```
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:

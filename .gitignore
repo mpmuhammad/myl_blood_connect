@@ -53,3 +53,7 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Built by `bench build --app myl_blood_connect`
+myl_blood_connect/public/frontend/
+myl_blood_connect/www/blood-connect.html
