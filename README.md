@@ -29,6 +29,7 @@ Open **MYL Blood Connect** from the Desk home screen.
 
 - **Blood Request**: approve or reject new requests, and see which donors are ready. You get a Desk notification for each new request, and an email if the site has an outgoing Email Account.
 - **Blood Donation**: record a donation. The donor's next donation date is set for you. Add a photo and select **Appreciation Poster** to download a poster.
+- **Unit Wise Donor List**: a report of donors in each unit. Filter it by unit, blood group or who can donate now, then print or export it.
 - **Blood Connect Settings**: change the number of months between donations (4 by default).
 
 ### Frontend
