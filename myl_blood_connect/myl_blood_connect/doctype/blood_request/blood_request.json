@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "autoname": "BR-.#####",
+ "creation": "2026-12-30 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "request_section",
+  "blood_group",
+  "units_needed",
+  "required_date",
+  "priority",
+  "column_break_1",
+  "status",
+  "hospital",
+  "unit",
+  "bystander_name",
+  "bystander_mobile",
+  "ready_section",
+  "ready_donors"
+ ],
+ "fields": [
+  {
+   "fieldname": "request_section",
+   "fieldtype": "Section Break",
+   "label": "Blood Request"
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Blood Group",
+   "options": "\nA+\nA\u2212\nB+\nB\u2212\nO+\nO\u2212\nAB+\nAB\u2212",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Number of units (bags) of blood",
+   "fieldname": "units_needed",
+   "fieldtype": "Int",
+   "label": "Units Needed",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "required_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Required Date",
+   "reqd": 1
+  },
+  {
+   "default": "Normal",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "Normal\nUrgent\nEmergency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pending Approval",
+   "description": "Only approved requests are shown to the public",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Pending Approval\nApproved\nFulfilled\nRejected",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "hospital",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Hospital",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Unit",
+   "options": "Unit"
+  },
+  {
+   "fieldname": "bystander_name",
+   "fieldtype": "Data",
+   "label": "Bystander Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bystander_mobile",
+   "fieldtype": "Data",
+   "label": "Bystander Mobile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ready_section",
+   "fieldtype": "Section Break",
+   "label": "Donors Ready"
+  },
+  {
+   "fieldname": "ready_donors",
+   "fieldtype": "Table",
+   "label": "Ready Donors",
+   "no_copy": 1,
+   "options": "Blood Request Donor"
+  }
+ ],
+ "links": [
+  {
+   "group": "Donations",
+   "link_doctype": "Blood Donation",
+   "link_fieldname": "blood_request"
+  }
+ ],
+ "modified": "2026-12-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "MYL Blood Connect",
+ "name": "Blood Request",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "blood_group,hospital,bystander_name",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Orange",
+   "title": "Pending Approval"
+  },
+  {
+   "color": "Blue",
+   "title": "Approved"
+  },
+  {
+   "color": "Green",
+   "title": "Fulfilled"
+  },
+  {
+   "color": "Gray",
+   "title": "Rejected"
+  }
+ ],
+ "title_field": "hospital"
+}

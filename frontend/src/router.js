@@ -20,6 +20,18 @@ const router = createRouter({
 			component: () => import("@/pages/RegisterPage.vue"),
 			meta: { title: "Register as a donor" },
 		},
+		{
+			path: "/requests",
+			name: "Requests",
+			component: () => import("@/pages/RequestsPage.vue"),
+			meta: { title: "Blood needed now" },
+		},
+		{
+			path: "/requests/new",
+			name: "NewRequest",
+			component: () => import("@/pages/NewRequestPage.vue"),
+			meta: { title: "Request blood" },
+		},
 		{ path: "/:pathMatch(.*)*", redirect: { name: "Search" } },
 	],
 });

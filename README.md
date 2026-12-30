@@ -17,19 +17,28 @@ bench install-app myl_blood_connect
 | URL | What it does |
 | --- | --- |
 | `/blood-connect` | Find donors by blood group and unit |
-| `/blood-connect/register` | Register as a donor |
+| `/blood-connect/register` | Register as a donor. Each mobile number can register once |
+| `/blood-connect/requests` | Approved blood requests. Donors mark themselves ready with their mobile number |
+| `/blood-connect/requests/new` | Request blood. No login needed |
 
 The old addresses, `/blood-donor-search` and `/blood-donor`, redirect to these pages.
+
+### For System Managers
+
+- **Blood Request**: approve or reject new requests, and see which donors are ready.
+- **Blood Donation**: record a donation. The donor's next donation date is set for you. Add a photo and select **Appreciation Poster** to download a poster.
+- **Blood Connect Settings**: change the number of months between donations (4 by default).
 
 ### Frontend
 
 The pages are a Vue 3 app built with [Frappe UI](https://ui.frappe.io), in `frontend/`. They need Node 20.19 or later.
 
-After you pull changes, install the packages, build the app and clear the cache:
+After you pull changes, install the packages, build the app, migrate and clear the cache:
 
 ```bash
 bench setup requirements --node myl_blood_connect
 bench build --app myl_blood_connect
+bench --site $SITE migrate
 bench --site $SITE clear-cache
 ```
 

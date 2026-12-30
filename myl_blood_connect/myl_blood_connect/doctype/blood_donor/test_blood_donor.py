@@ -68,7 +68,7 @@ class IntegrationTestBloodDonor(IntegrationTestCase):
 
 	def test_results_are_paged(self):
 		for i in range(api.PAGE_LENGTH + 1):
-			self.register(full_name=f"Donor {i:02}")
+			self.register(full_name=f"Donor {i:02}", mobile_number=f"98000000{i:02}")
 
 		first = api.search_donors(unit=UNIT)
 		second = api.search_donors(unit=UNIT, start=api.PAGE_LENGTH)
@@ -76,3 +76,14 @@ class IntegrationTestBloodDonor(IntegrationTestCase):
 		self.assertEqual(first["total"], api.PAGE_LENGTH + 1)
 		self.assertEqual(len(first["donors"]), api.PAGE_LENGTH)
 		self.assertEqual([d.full_name for d in second["donors"]], [f"Donor {api.PAGE_LENGTH:02}"])
+
+	def test_mobile_number_registers_once(self):
+		self.register(mobile_number="9876543210")
+
+		for same_number in ("98765 43210", "+91 98765 43210", "09876543210"):
+			with self.subTest(same_number), self.assertRaises(frappe.DuplicateEntryError):
+				self.register(full_name="Someone Else", mobile_number=same_number)
+
+		donor = frappe.get_doc("Blood Donor", {"unit": UNIT})
+		donor.house_name = "New House"
+		donor.save()

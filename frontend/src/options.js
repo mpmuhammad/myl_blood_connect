@@ -1,10 +1,12 @@
 import { call } from "frappe-ui";
 import { reactive } from "vue";
 
-// Blood groups and units, shared by both pages and fetched once.
+// Choices for the forms, shared by every page and fetched once.
 export const options = reactive({
 	bloodGroups: [],
 	units: [],
+	priorities: [],
+	today: "",
 	loading: false,
 	error: false,
 });
@@ -19,6 +21,8 @@ export async function loadOptions() {
 		const data = await call("myl_blood_connect.api.get_options");
 		options.bloodGroups = data.blood_groups;
 		options.units = data.units;
+		options.priorities = data.priorities;
+		options.today = data.today;
 		loaded = true;
 	} catch {
 		options.error = true;
