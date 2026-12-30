@@ -1,31 +1,19 @@
 <template>
 	<div class="mx-auto max-w-xl">
-		<div v-if="submitted" class="flex flex-col items-center py-8 text-center">
-			<span class="flex size-14 items-center justify-center rounded-full bg-surface-green-2">
-				<span class="lucide-check size-7 text-ink-green-7" aria-hidden="true" />
-			</span>
-			<h1
-				ref="successHeading"
-				tabindex="-1"
-				class="mt-4 text-3xl-semibold text-ink-gray-9 outline-none"
-			>
-				Thank you for registering
-			</h1>
-			<p class="mt-2 text-p-base text-ink-gray-6">
-				Your details have been submitted to the Muslim Youth League, Thiruvallur Panchayath
-				Committee. Your registration may help save a life in an emergency.
-			</p>
-			<div class="mt-6 flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+		<FormSuccess v-if="submitted" title="Thank you for registering">
+			Your details have been submitted to the Muslim Youth League, Thiruvallur Panchayath
+			Committee. Your registration may help save a life in an emergency.
+			<template #actions>
 				<Button
 					size="lg"
 					theme="red"
 					variant="solid"
-					label="Register another donor"
-					@click="reset"
+					label="See who needs blood"
+					:route="{ name: 'Requests' }"
 				/>
-				<Button size="lg" label="Find a donor" :route="{ name: 'Search' }" />
-			</div>
-		</div>
+				<Button size="lg" label="Register another donor" @click="startAgain" />
+			</template>
+		</FormSuccess>
 
 		<form v-else novalidate @submit.prevent="submit">
 			<h1 class="text-3xl-semibold text-ink-gray-9">Register as a donor</h1>
@@ -137,77 +125,44 @@
 
 <script setup>
 import { Button, Checkbox, Combobox, ErrorMessage, TextInput, call } from "frappe-ui";
-import { nextTick, reactive, ref, watch } from "vue";
+import { ref } from "vue";
 import BloodGroupPicker from "@/components/BloodGroupPicker.vue";
+import FormSuccess from "@/components/FormSuccess.vue";
+import { errorText, useForm } from "@/form";
 import { options } from "@/options";
 
 const field = { size: "lg", variant: "outline" };
 
-const emptyForm = () => ({
-	blood_group: "",
-	full_name: "",
-	house_name: "",
-	unit: null,
-	present_location: "",
-	mobile_number: "",
-	whats_app_number: "",
-	alternative_number: "",
+const { form, errors, validate, focusFirstError, reset } = useForm({
+	empty: () => ({
+		blood_group: "",
+		full_name: "",
+		house_name: "",
+		unit: null,
+		present_location: "",
+		mobile_number: "",
+		whats_app_number: "",
+		alternative_number: "",
+	}),
+	required: {
+		blood_group: "Choose your blood group",
+		full_name: "Enter your full name",
+		house_name: "Enter your house name",
+		unit: "Choose your unit",
+		mobile_number: "Enter your mobile number",
+	},
+	phones: ["mobile_number", "whats_app_number", "alternative_number"],
 });
 
-const form = reactive(emptyForm());
-const errors = reactive({});
 const sameWhatsApp = ref(false);
 const submitting = ref(false);
 const submitted = ref(false);
 const submitError = ref("");
-const successHeading = ref(null);
-
-// In page order, so the first error found is the first one on screen.
-const requiredMessages = {
-	blood_group: "Choose your blood group",
-	full_name: "Enter your full name",
-	house_name: "Enter your house name",
-	unit: "Choose your unit",
-	mobile_number: "Enter your mobile number",
-};
-const phoneFields = ["mobile_number", "whats_app_number", "alternative_number"];
-
-// Clear a field's error as soon as it is edited.
-for (const name of Object.keys(form)) {
-	watch(
-		() => form[name],
-		() => delete errors[name]
-	);
-}
-
-// Mirrors clean_phone() in api.py, which has the final say.
-function isPhone(value) {
-	return /^\+?\d{10,15}$/.test(value.replace(/[\s().-]/g, ""));
-}
-
-function validate() {
-	for (const name of Object.keys(errors)) delete errors[name];
-	for (const [name, message] of Object.entries(requiredMessages)) {
-		if (!form[name]?.trim()) errors[name] = message;
-	}
-	for (const name of phoneFields) {
-		if (name === "whats_app_number" && sameWhatsApp.value) continue;
-		if (form[name].trim() && !isPhone(form[name])) {
-			errors[name] = "Enter a phone number with at least 10 digits";
-		}
-	}
-	return Object.keys(errors).length === 0;
-}
-
-async function focusFirstError() {
-	await nextTick();
-	document.querySelector('form [aria-invalid="true"]')?.focus();
-}
 
 async function submit() {
 	if (submitting.value) return;
 	submitError.value = "";
-	if (!validate()) return focusFirstError();
+	if (!validate({ skip: sameWhatsApp.value ? ["whats_app_number"] : [] })) return;
 
 	submitting.value = true;
 	try {
@@ -216,23 +171,25 @@ async function submit() {
 			whats_app_number: sameWhatsApp.value ? form.mobile_number : form.whats_app_number,
 		});
 		submitted.value = true;
-		window.scrollTo({ top: 0 });
-		await nextTick();
-		successHeading.value?.focus();
 	} catch (e) {
-		submitError.value =
-			e.status === 417 && e.messages?.length
-				? e.messages
-				: e.status === 429
-				? "Too many registrations at once. Wait a minute and try again."
-				: "We couldn't save your details. Check your connection and try again.";
+		const message = errorText(
+			e,
+			"We couldn't save your details. Check your connection and try again."
+		);
+		if (e.status === 409) {
+			// The mobile number is already registered.
+			errors.mobile_number = message;
+			focusFirstError();
+		} else {
+			submitError.value = message;
+		}
 	} finally {
 		submitting.value = false;
 	}
 }
 
-function reset() {
-	Object.assign(form, emptyForm());
+function startAgain() {
+	reset();
 	sameWhatsApp.value = false;
 	submitted.value = false;
 	window.scrollTo({ top: 0 });

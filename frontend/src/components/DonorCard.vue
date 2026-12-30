@@ -12,6 +12,12 @@
 				{{ donor.unit }}
 			</p>
 			<p class="mt-1 text-base tabular-nums text-ink-gray-8">{{ donor.mobile_number }}</p>
+			<Badge
+				v-if="waiting"
+				class="mt-2"
+				theme="amber"
+				:label="`Can donate from ${formatDate(donor.next_donation_date)}`"
+			/>
 		</div>
 		<div class="flex shrink-0 flex-col gap-2">
 			<a
@@ -35,14 +41,19 @@
 </template>
 
 <script setup>
-import { Button, toast } from "frappe-ui";
+import { Badge, Button, toast } from "frappe-ui";
 import { computed } from "vue";
+import { formatDate } from "@/dates";
+import { options } from "@/options";
 
 const props = defineProps({
 	donor: { type: Object, required: true },
 });
 
 const dialNumber = computed(() => props.donor.mobile_number.replace(/[^\d+]/g, ""));
+const waiting = computed(
+	() => props.donor.next_donation_date && props.donor.next_donation_date > options.today
+);
 
 async function copyNumber() {
 	try {

@@ -11,15 +11,15 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "myl_blood_connect",
-# 		"logo": "/assets/myl_blood_connect/logo.png",
-# 		"title": "MYL Blood Connect",
-# 		"route": "/myl_blood_connect",
-# 		"has_permission": "myl_blood_connect.api.permission.has_app_permission",
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "myl_blood_connect",
+		"logo": "/assets/myl_blood_connect/logo.svg",
+		"title": "MYL Blood Connect",
+		"route": "/desk/blood-request",
+		"has_permission": "myl_blood_connect.utils.has_app_permission",
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -287,4 +287,3 @@ website_redirects = [
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

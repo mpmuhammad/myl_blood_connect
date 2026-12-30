@@ -17,7 +17,12 @@
   "unit",
   "house_name",
   "blood_group",
-  "present_location"
+  "present_location",
+  "mobile_id",
+  "donation_section",
+  "last_donation_date",
+  "column_break_donation",
+  "next_donation_date"
  ],
  "fields": [
   {
@@ -82,12 +87,52 @@
    "label": "Blood Group",
    "options": "\nA+\nA\u2212\nB+\nB\u2212\nO+\nO\u2212\nAB+\nAB\u2212",
    "reqd": 1
+  },
+  {
+   "fieldname": "mobile_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Mobile ID",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "donation_section",
+   "fieldtype": "Section Break",
+   "label": "Donations"
+  },
+  {
+   "fieldname": "last_donation_date",
+   "fieldtype": "Date",
+   "label": "Last Donation Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_donation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_donation_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Next Donation Date",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "links": [],
- "modified": "2026-10-21 14:01:55.477895",
+ "links": [
+  {
+   "group": "Donations",
+   "link_doctype": "Blood Donation",
+   "link_fieldname": "donor"
+  }
+ ],
+ "modified": "2026-12-30 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "MYL Blood Connect",
  "name": "Blood Donor",
@@ -109,7 +154,10 @@
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
+ "search_fields": "full_name,mobile_number,blood_group",
+ "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "full_name"
 }
