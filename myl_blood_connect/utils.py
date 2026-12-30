@@ -37,3 +37,8 @@ def update_donor_dates(donor: str):
 	frappe.db.set_value(
 		"Blood Donor", donor, {"last_donation_date": last_date, "next_donation_date": next_date}
 	)
+
+
+def has_app_permission() -> bool:
+	"""Whether the user sees the app's icon in Desk."""
+	return bool(frappe.has_permission("Blood Request", "read"))

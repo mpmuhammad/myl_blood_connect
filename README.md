@@ -25,7 +25,9 @@ The old addresses, `/blood-donor-search` and `/blood-donor`, redirect to these p
 
 ### For System Managers
 
-- **Blood Request**: approve or reject new requests, and see which donors are ready.
+Open **MYL Blood Connect** from the Desk home screen.
+
+- **Blood Request**: approve or reject new requests, and see which donors are ready. You get a Desk notification for each new request, and an email if the site has an outgoing Email Account.
 - **Blood Donation**: record a donation. The donor's next donation date is set for you. Add a photo and select **Appreciation Poster** to download a poster.
 - **Blood Connect Settings**: change the number of months between donations (4 by default).
 

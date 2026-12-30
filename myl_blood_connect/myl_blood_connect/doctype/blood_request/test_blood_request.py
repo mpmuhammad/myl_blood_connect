@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Zoul Technologies Pvt Ltd and Contributors
 # See license.txt
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
@@ -101,3 +103,35 @@ class IntegrationTestBloodRequest(IntegrationTestCase):
 		frappe.get_doc(doctype="Blood Donation", donor=self.donor.name, donation_date=today()).insert()
 		with self.assertRaisesRegex(frappe.ValidationError, "donate again from"):
 			self.mark_ready(self.create())
+
+	def test_new_request_alerts_system_managers(self):
+		manager = frappe.get_doc(
+			doctype="User",
+			email="blood-manager@example.com",
+			first_name="Manager",
+			send_welcome_email=0,
+			roles=[{"role": "System Manager"}],
+		).insert(ignore_if_duplicate=True)
+		path = "myl_blood_connect.myl_blood_connect.doctype.blood_request.blood_request"
+
+		with patch(f"{path}.EmailAccount.find_outgoing", return_value=True), patch("frappe.sendmail") as mail:
+			request = self.create(hospital=HOSPITAL, priority="Emergency")
+
+		for user in (manager.name, "Administrator"):
+			subject = frappe.db.get_value(
+				"Notification Log", {"document_name": request.name, "for_user": user}, "subject"
+			)
+			self.assertIn("Emergency", subject)
+		self.assertEqual(mail.call_count, 1)
+		self.assertIn(manager.email, mail.call_args.kwargs["recipients"])
+		html = frappe.get_template("templates/emails/new_blood_request.html").render(
+			mail.call_args.kwargs["args"]
+		)
+		self.assertIn("9822200002", html)
+		self.assertIn(request.name, html)
+
+	def test_request_is_saved_without_an_email_account(self):
+		path = "myl_blood_connect.myl_blood_connect.doctype.blood_request.blood_request"
+		with patch(f"{path}.EmailAccount.find_outgoing", return_value=None), patch("frappe.sendmail") as mail:
+			self.create()
+		mail.assert_not_called()

@@ -1,0 +1,8 @@
+<p>{{ _("A new blood request is waiting for your approval.") }}</p>
+<p><strong>{{ summary | e }}</strong></p>
+<ul>
+	{% for label, value in details %}
+	<li>{{ label }}: {{ value | e }}</li>
+	{% endfor %}
+</ul>
+<p><a class="btn btn-primary" href="{{ link }}">{{ _("Open request") }}</a></p>
